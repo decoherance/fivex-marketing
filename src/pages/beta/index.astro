@@ -3,6 +3,7 @@ import BetaLayout from '../../layouts/BetaLayout.astro';
 import FooterSection from '../../components/sections/FooterSection.astro';
 import Gift from '@lucide/astro/icons/gift';
 import FlaskConical from '@lucide/astro/icons/flask-conical';
+import { heroVideoUrl } from '../../config';
 
 // Swap these URLs in one place when the open-testing track / promo code are live.
 const BETA_URL = 'https://play.google.com/apps/testing/com.decoherence.fivex.app';
@@ -76,6 +77,14 @@ const faqs = [
   <!-- Hero -->
   <section class="relative min-h-screen overflow-hidden flex items-start sm:items-center">
     <div class="absolute inset-0 bg-gradient-to-br from-surface-base via-[#0a1a0f] to-[#001a0d]" aria-hidden="true"></div>
+
+    <!-- Video background (same treatment as the homepage hero) -->
+    <div class="absolute inset-0" aria-hidden="true">
+      <video class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" autoplay muted loop playsinline>
+        <source src={heroVideoUrl} type="video/webm" />
+      </video>
+      <div class="absolute inset-0 bg-brand-green/15 mix-blend-multiply"></div>
+    </div>
 
     <div class="relative z-10 max-w-4xl mx-auto px-6 py-24 sm:py-28 w-full text-center">
       <p class="text-brand-green text-xs lg:text-sm uppercase tracking-widest font-medium">
