@@ -1,0 +1,137 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { siteUrl } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ctaHref: string;
+}
+
+const {
+  title = 'FiveX Strong Beta — Android Open Testing',
+  description = 'Be first in the gym with FiveX Strong. Join the Android beta, shape the app, and get free lifetime Pro as a thank-you.',
+  ctaHref,
+} = Astro.props;
+
+const canonicalUrl = `${siteUrl}/beta`;
+const ogImageUrl = `${siteUrl}/og-image.png`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonicalUrl,
+};
+---
+
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fonts (Astro Fonts API) -->
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-inter" preload />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Analytics -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="88c8ed46-8755-4247-8442-29a91a81a076"></script>
+  </head>
+  <body class="bg-surface-base text-text-primary font-body min-h-screen pb-20 lg:pb-0">
+    <slot />
+
+    <!-- Sticky mobile CTA -->
+    <div
+      id="sticky-cta"
+      class="fixed bottom-0 left-0 right-0 z-50 lg:hidden py-3 px-4 flex justify-center transition-opacity duration-300 opacity-0 pointer-events-none"
+    >
+      <a
+        href={ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="cta-beta-sticky"
+        class="inline-flex items-center justify-center rounded-full bg-gradient-to-br from-[#00c866] to-[#00c2a0] shadow-[0_0_24px_rgba(0,230,118,0.3)] transition hover:shadow-[0_0_32px_rgba(0,230,118,0.5)] hover:scale-[1.02] active:scale-[0.98] font-heading font-bold text-white tracking-wide px-8 py-3"
+      >
+        Join the Beta
+      </a>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+
+    <script>
+      const stickyCta = document.getElementById('sticky-cta');
+      const ctaSection = document.getElementById('cta');
+      if (stickyCta) {
+        let ctaVisible = false;
+        const scrollThreshold = 300;
+
+        function updateVisibility() {
+          const scrolledPastThreshold = window.scrollY > scrollThreshold;
+          const shouldShow = scrolledPastThreshold && !ctaVisible;
+          stickyCta.classList.toggle('opacity-0', !shouldShow);
+          stickyCta.classList.toggle('pointer-events-none', !shouldShow);
+        }
+
+        window.addEventListener('scroll', updateVisibility, { passive: true });
+
+        if (ctaSection) {
+          const ctaObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                ctaVisible = entry.isIntersecting;
+                updateVisibility();
+              });
+            },
+            { threshold: 0.1 }
+          );
+          ctaObserver.observe(ctaSection);
+        }
+      }
+    </script>
+  </body>
+</html>

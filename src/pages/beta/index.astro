@@ -1,0 +1,347 @@
+---
+import BetaLayout from '../../layouts/BetaLayout.astro';
+import FooterSection from '../../components/sections/FooterSection.astro';
+import Gift from '@lucide/astro/icons/gift';
+import FlaskConical from '@lucide/astro/icons/flask-conical';
+
+// Swap these URLs in one place when the open-testing track / promo code are live.
+const BETA_URL = 'https://play.google.com/apps/testing/com.decoherence.fivex.app';
+const BETA_REWARD_CODE_URL = 'https://play.google.com/redeem?code=FIVEXBETA';
+
+const supportEmail = 'support@decoherance-interactive.com';
+
+const ctaClasses = [
+  'inline-flex items-center justify-center rounded-full',
+  'bg-gradient-to-br from-[#00c866] to-[#00c2a0]',
+  'shadow-[0_0_24px_rgba(0,230,118,0.3)]',
+  'transition hover:shadow-[0_0_32px_rgba(0,230,118,0.5)] hover:scale-[1.02] active:scale-[0.98]',
+  'font-heading font-bold text-white tracking-wide',
+].join(' ');
+
+const whatYouGet = [
+  'Full app, every feature, during the beta (everything is currently unlocked)',
+  'Free lifetime Pro once the beta ends',
+  'Your workout history stays yours: export/import backups work during beta too',
+  'Direct line to the developer for feedback',
+];
+
+const whatWeAreTesting = [
+  'One-tap set logging and rest timers',
+  'Automatic progression and deloads (5x5, PPL, ICF, and custom programmes)',
+  'Personal records, charts, and history',
+  'Backup & restore',
+  'Pro purchases and restore (real Play billing — this is exactly what needs real-world hammering)',
+];
+
+const whyBother = [
+  'No account, no sign-up, no spam',
+  'Your data stays on your phone — the app sends only crash reports and anonymous usage counts',
+  'A real product, not a teaser: the beta is the full app',
+];
+
+const faqs = [
+  {
+    question: 'Is the beta the full app?',
+    answer:
+      "Yes. Everything works: logging, programmes, progression, PRs, history, backup & restore. It's pre-release, so you may find rough edges — that's the point.",
+  },
+  {
+    question: 'Do I need an account?',
+    answer: 'No. Same as the final app: no sign-up, no email.',
+  },
+  {
+    question: 'Will I lose my data when the beta ends?',
+    answer:
+      'No. Your data stays on your device and carries over into the released app. You can also export a backup at any time.',
+  },
+  {
+    question: 'Does the beta cost anything?',
+    answer:
+      'No. And beta testers get free lifetime Pro: install the app, redeem the beta code in the Play Store app, and Pro unlocks automatically — yours to keep.',
+  },
+  {
+    question: 'Is my data private?',
+    answer:
+      'Your workout data stays on your phone. The app sends crash reports so we can fix bugs, and anonymous usage counts to improve the app. Nothing identifiable leaves your device.',
+  },
+  {
+    question: 'What happens after the beta?',
+    answer:
+      'The app rolls out publicly, your data carries over, and you keep lifetime Pro as a tester thank-you.',
+  },
+];
+---
+
+<BetaLayout ctaHref={BETA_URL}>
+  <!-- Hero -->
+  <section class="relative min-h-screen overflow-hidden flex items-start sm:items-center">
+    <div class="absolute inset-0 bg-gradient-to-br from-surface-base via-[#0a1a0f] to-[#001a0d]" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 py-24 sm:py-28 w-full text-center">
+      <p class="text-brand-green text-xs lg:text-sm uppercase tracking-widest font-medium">
+        ANDROID BETA · OPEN TESTING
+      </p>
+
+      <h1 class="font-heading font-bold tracking-tight text-text-primary leading-tight mt-4 sm:mt-6">
+        <span class="block text-4xl sm:text-6xl">Shape the app.</span>
+        <span class="block text-4xl sm:text-6xl mt-1 sm:mt-2">Get strong.</span>
+      </h1>
+
+      <p class="text-text-secondary text-base sm:text-xl mt-6 sm:mt-8 max-w-2xl mx-auto leading-relaxed">
+        FiveX Strong is a free, private strength tracker — no account, no subscription, no data leaving your phone. Before it goes public, we're running an open beta. You train, we listen, you keep the app.
+      </p>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex mt-10 justify-center">
+        <a
+          href={BETA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="cta-beta-hero-desktop"
+          class:list={[ctaClasses, 'px-8 py-4 text-base sm:text-lg']}
+        >
+          Join the Beta — Free Lifetime Pro
+        </a>
+      </div>
+
+      <!-- Mobile CTA -->
+      <div class="flex lg:hidden mt-10 justify-center">
+        <a
+          href={BETA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="cta-beta-hero-mobile"
+          class:list={[ctaClasses, 'px-8 py-4 text-base sm:text-lg']}
+        >
+          Join the Beta — Free Lifetime Pro
+        </a>
+      </div>
+
+      <p class="text-text-muted text-sm sm:text-base mt-4">
+        Android only. Takes 30 seconds. Your data never leaves your device.
+      </p>
+    </div>
+  </section>
+
+  <!-- What you get / What we're testing -->
+  <section class="py-12 sm:py-24 px-6 max-w-7xl mx-auto animate-on-scroll">
+    <div class="text-center">
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
+        What You Get
+      </h2>
+      <p class="text-text-secondary text-lg sm:text-xl mt-3 max-w-2xl mx-auto">
+        The full app during the beta — plus a lifetime thank-you after.
+      </p>
+    </div>
+
+    <div class="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div class="bg-surface-card rounded-xl border border-border-subtle p-6 sm:p-8">
+        <div class="flex items-center gap-2.5">
+          <Gift size={22} class="text-brand-green shrink-0" />
+          <h3 class="font-heading font-bold text-lg sm:text-xl text-text-primary">
+            What you get
+          </h3>
+        </div>
+        <ul class="mt-4 sm:mt-5 space-y-3">
+          {whatYouGet.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 shrink-0 mt-0.5 text-brand-green" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary text-sm sm:text-base leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="bg-surface-card rounded-xl border border-border-subtle p-6 sm:p-8">
+        <div class="flex items-center gap-2.5">
+          <FlaskConical size={22} class="text-brand-green shrink-0" />
+          <h3 class="font-heading font-bold text-lg sm:text-xl text-text-primary">
+            What we're testing
+          </h3>
+        </div>
+        <ul class="mt-4 sm:mt-5 space-y-3">
+          {whatWeAreTesting.map((item) => (
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 shrink-0 mt-0.5 text-brand-green" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-text-secondary text-sm sm:text-base leading-relaxed">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-12 sm:py-24 bg-gradient-to-br from-[#00c866] to-[#00c2a0] animate-on-scroll">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-surface-base">
+          How It Works
+        </h2>
+        <p class="text-surface-base/70 text-lg sm:text-xl mt-3 max-w-2xl mx-auto">
+          Four steps from tester to lifetime Pro.
+        </p>
+      </div>
+
+      <div class="mt-10 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-start">
+        <div class="text-center">
+          <div class="font-heading font-bold text-6xl sm:text-7xl text-surface-base/20 leading-none">01</div>
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-surface-base mt-3 sm:mt-4">Tap Join the Beta</h3>
+          <p class="text-surface-base/70 text-base sm:text-lg mt-2 sm:mt-3 leading-relaxed max-w-xs mx-auto">
+            You'll land on the Play Store testing page. Hit "Become a tester", then install the app.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="font-heading font-bold text-6xl sm:text-7xl text-surface-base/20 leading-none">02</div>
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-surface-base mt-3 sm:mt-4">Train like normal</h3>
+          <p class="text-surface-base/70 text-base sm:text-lg mt-2 sm:mt-3 leading-relaxed max-w-xs mx-auto">
+            Log a few real sessions. The more varied your gym (barbell, dumbbells, machines), the more we learn.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="font-heading font-bold text-6xl sm:text-7xl text-surface-base/20 leading-none">03</div>
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-surface-base mt-3 sm:mt-4">Tell us what breaks</h3>
+          <p class="text-surface-base/70 text-base sm:text-lg mt-2 sm:mt-3 leading-relaxed max-w-xs mx-auto">
+            Email <a href={`mailto:${supportEmail}`} class="font-semibold text-surface-base underline decoration-surface-base/50 underline-offset-2 hover:decoration-surface-base">{supportEmail}</a> with anything weird: a crash, a confusing screen, a wrong calculation. Screenshots help.
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div class="font-heading font-bold text-6xl sm:text-7xl text-surface-base/20 leading-none">04</div>
+          <h3 class="font-heading font-bold text-xl sm:text-2xl text-surface-base mt-3 sm:mt-4">Claim your reward</h3>
+          <p class="text-surface-base/70 text-base sm:text-lg mt-2 sm:mt-3 leading-relaxed max-w-xs mx-auto">
+            Open the Play Store app, <a href={BETA_REWARD_CODE_URL} target="_blank" rel="noopener noreferrer" class="font-semibold text-surface-base underline decoration-surface-base/50 underline-offset-2 hover:decoration-surface-base">redeem the beta code</a>, and free lifetime Pro is yours. Redeem with the same Google account you use in the app.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reward callout -->
+  <section class="py-12 sm:py-24 px-6 max-w-3xl mx-auto animate-on-scroll">
+    <div class="rounded-2xl bg-gradient-to-br from-[#00c866] to-[#00c2a0] p-px">
+      <div class="rounded-2xl bg-surface-card p-6 sm:p-8">
+        <h2 class="font-heading font-bold text-xl sm:text-2xl text-text-primary">
+          Your free lifetime Pro — claim it
+        </h2>
+
+        <ol class="mt-5 space-y-3 list-none">
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-[#00c866] to-[#00c2a0] text-white font-heading font-bold text-sm flex items-center justify-center">1</span>
+            <span class="text-text-secondary text-sm sm:text-base leading-relaxed">Open the <strong class="text-text-primary font-semibold">Google Play Store</strong> app on your phone.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-[#00c866] to-[#00c2a0] text-white font-heading font-bold text-sm flex items-center justify-center">2</span>
+            <span class="text-text-secondary text-sm sm:text-base leading-relaxed">Tap your profile icon → <strong class="text-text-primary font-semibold">Payments &amp; subscriptions</strong> → <strong class="text-text-primary font-semibold">Redeem code</strong>.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-[#00c866] to-[#00c2a0] text-white font-heading font-bold text-sm flex items-center justify-center">3</span>
+            <span class="text-text-secondary text-sm sm:text-base leading-relaxed">Enter the beta code and confirm.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-[#00c866] to-[#00c2a0] text-white font-heading font-bold text-sm flex items-center justify-center">4</span>
+            <span class="text-text-secondary text-sm sm:text-base leading-relaxed">Open FiveX Strong — <strong class="text-text-primary font-semibold">Pro unlocks automatically</strong>.</span>
+          </li>
+        </ol>
+
+        <div class="mt-6 sm:mt-8">
+          <a
+            href={BETA_REWARD_CODE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-beta-redeem"
+            class:list={[ctaClasses, 'px-8 py-3.5 text-base']}
+          >
+            Redeem your beta code
+          </a>
+        </div>
+
+        <p class="text-text-muted text-sm mt-4">
+          Redeem with the same Google account you use with the app.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why bother? -->
+  <section class="py-12 sm:py-24 px-6 max-w-7xl mx-auto animate-on-scroll">
+    <div class="text-center">
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
+        Why bother?
+      </h2>
+      <p class="text-text-secondary text-lg sm:text-xl mt-3 max-w-2xl mx-auto">
+        Three honest reasons to join the beta.
+      </p>
+    </div>
+
+    <div class="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      {whyBother.map((item) => (
+        <div class="border-l-4 border-brand-green bg-surface-card rounded-lg p-6">
+          <p class="text-text-secondary text-sm sm:text-base leading-relaxed">{item}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-12 sm:py-24 px-6 animate-on-scroll">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="mt-8 sm:mt-12 space-y-3">
+        {faqs.map(({ question, answer }) => (
+          <details class="group border border-border-subtle rounded-lg bg-surface-card">
+            <summary class="flex items-center justify-between cursor-pointer px-5 py-4 font-heading font-semibold text-base sm:text-xl text-text-primary select-none list-none [&::-webkit-details-marker]:hidden">
+              <span>{question}</span>
+              <svg class="w-5 h-5 shrink-0 text-text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+              </svg>
+            </summary>
+            <div class="px-5 pb-4">
+              <p class="text-text-secondary text-sm sm:text-lg leading-relaxed">
+                {answer}
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA band -->
+  <section id="cta" class="py-12 sm:py-24 lg:py-32 px-6 animate-on-scroll">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-text-primary">
+        Ready to shape the app?
+      </h2>
+
+      <div class="mt-8">
+        <a
+          href={BETA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-umami-event="cta-beta-bottom"
+          class:list={[ctaClasses, 'px-10 py-4 text-base sm:text-lg']}
+        >
+          Join the Beta
+        </a>
+      </div>
+
+      <p class="text-text-muted text-sm sm:text-base mt-4">
+        Android only. Free. 30 seconds to join.
+      </p>
+    </div>
+  </section>
+
+  <FooterSection />
+</BetaLayout>
