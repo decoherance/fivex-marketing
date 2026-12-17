@@ -1,40 +1,70 @@
 ---
 import Layers from "@lucide/astro/icons/layers";
-import PenLine from "@lucide/astro/icons/pen-line";
 import ChartBar from "@lucide/astro/icons/chart-bar";
+import Dumbbell from "@lucide/astro/icons/dumbbell";
+import Library from "@lucide/astro/icons/library";
+import ChartLine from "@lucide/astro/icons/chart-line";
 import WifiOff from "@lucide/astro/icons/wifi-off";
+import HeartPulse from "@lucide/astro/icons/heart-pulse";
+import Palette from "@lucide/astro/icons/palette";
 import CtaButton from '../CtaButton.astro';
-
-const baseUrl = 'https://github.com/decoherance/fivex-marketing/releases/download/assets';
 
 const features = [
   {
     icon: Layers,
-    title: "Pre-Built Programs",
+    title: "Pre-Built Programmes",
     description:
-      "Jump straight into proven strength routines. No guesswork — just pick a program and start lifting.",
-    screenshot: { src: `${baseUrl}/screenshot-pre-defined-programs.png`, alt: 'Pre-built programs screen' },
-  },
-  {
-    icon: PenLine,
-    title: "Build Your Own",
-    description:
-      "Create custom programs tailored to your goals. Choose exercises, sets, and reps that work for you.",
-    screenshot: { src: `${baseUrl}/screenshot-program.png`, alt: 'Program selection screen' },
+      "Start with proven routines: Compound 5x5, Starting Strength, ICF 5x5, Push/Pull/Legs, PHUL, GZCL Method, Full Body, and Upper/Lower Split.",
+    screenshot: { src: '/images/screenshots/home.webp', alt: 'FiveX Strong home screen with the Compound 5x5 programme' },
   },
   {
     icon: ChartBar,
-    title: "Track Your Progress",
+    title: "Predictable Progression",
     description:
-      "Every session logged automatically. See your history, track personal records, and watch your strength grow.",
-    screenshot: { src: `${baseUrl}/screenshot-track-progress.png`, alt: 'Progress tracking screen' },
+      "No AI, no black box. Linear progression, 5x5, RPT, and drop sets with visible rules — hit your targets and the app adds load; miss reps and it deloads.",
+    screenshot: { src: '/images/screenshots/progression.webp', alt: 'Compound 5x5 progression and deload settings' },
+  },
+  {
+    icon: Dumbbell,
+    title: "One-Tap Logging",
+    description:
+      "Your next weight is ready before you lift. Log sets with a tap, follow per-set targets, use the plate calculator and dumbbell settings, plus rest timers, notes, and RIR.",
+    screenshot: { src: '/images/screenshots/workout.webp', alt: 'Workout screen logging a set of squats' },
+  },
+  {
+    icon: Library,
+    title: "285 Exercises Built In",
+    description:
+      "Browse 285 exercises with muscle-group and equipment filters, add custom exercises, and track reps, timed holds, or distance work like carries and wall sits.",
+    screenshot: { src: '/images/screenshots/library.webp', alt: 'Exercise library with search and muscle filters' },
+  },
+  {
+    icon: ChartLine,
+    title: "Charts & PRs",
+    description:
+      "Track estimated one-rep max, volume, and timed or distance trends over time. PR tracking and streaks are included for everyone; visual charts are part of FiveX Pro.",
+    screenshot: { src: '/images/screenshots/charts.webp', alt: 'Exercise progress chart showing timed work and load-time' },
   },
   {
     icon: WifiOff,
-    title: "Works Offline",
+    title: "History, Offline & Backups",
     description:
-      "No Wi-Fi at the gym? No problem. Everything works offline — your data lives on your device.",
-    screenshot: { src: `${baseUrl}/screenshot-workout.png`, alt: 'Active workout screen' },
+      "Every session is saved with full history and works fully offline. Export and import a JSON backup whenever you switch phones — no cloud required.",
+    screenshot: { src: '/images/screenshots/history.webp', alt: 'Workout history with recent sessions and PR count' },
+  },
+  {
+    icon: HeartPulse,
+    title: "Muscle Recovery",
+    description:
+      "A body map estimates which muscles are ready to train based on your logged sets and RIR. Muscle recovery tracking is a FiveX Pro feature.",
+    screenshot: { src: '/images/screenshots/recovery.webp', alt: 'Muscle recovery body map and readiness counts' },
+  },
+  {
+    icon: Palette,
+    title: "Specialty Programmes & Themes",
+    description:
+      "FiveX Pro adds PPL Drop Sets, Upper/Lower RPT, unlimited custom programmes and exercises, and theme modes with accent colours.",
+    screenshot: { src: '/images/screenshots/advanced-programme.webp', alt: 'Upper/Lower RPT specialty programme detail screen' },
   },
 ];
 ---
@@ -59,8 +89,9 @@ const features = [
             src={screenshot.src}
             alt={screenshot.alt}
             width="120"
+            height="213"
             loading="lazy"
-            class="rounded-xl border border-border shrink-0 w-[100px] sm:w-[120px]"
+            class="rounded-xl border border-border shrink-0 w-[100px] sm:w-[120px] aspect-[9/16] object-cover object-top"
           />
           <div>
             <div class="flex items-center gap-2.5">

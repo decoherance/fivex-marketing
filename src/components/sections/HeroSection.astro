@@ -1,6 +1,17 @@
 ---
 import { heroVideoUrl } from '../../config';
 import CtaButton from '../CtaButton.astro';
+
+const screenshots = [
+  { src: '/images/screenshots/home.webp', alt: 'FiveX Strong home screen showing the Compound 5x5 programme and Start Workout button' },
+  { src: '/images/screenshots/workout.webp', alt: 'Workout screen logging a set of squats with rest timer and RIR controls' },
+  { src: '/images/screenshots/progression.webp', alt: 'Compound 5x5 programme detail showing +2.5kg progression and deload rules' },
+  { src: '/images/screenshots/history.webp', alt: 'Workout history showing recent sessions, volume, and PR count' },
+  { src: '/images/screenshots/library.webp', alt: 'Exercise library showing search, filters, and 285 exercises' },
+  { src: '/images/screenshots/charts.webp', alt: 'Exercise progress chart showing timed work and load-time trends' },
+  { src: '/images/screenshots/recovery.webp', alt: 'Muscle recovery body map showing which muscles are ready to train' },
+  { src: '/images/screenshots/advanced-programme.webp', alt: 'Upper/Lower RPT specialty programme detail with exercise prescriptions' },
+];
 ---
 
 <section class="relative min-h-screen overflow-hidden flex items-start sm:items-center">
@@ -11,7 +22,7 @@ import CtaButton from '../CtaButton.astro';
   <!-- Video background (shown when heroVideoUrl is set) -->
   {heroVideoUrl && (
     <div class="absolute inset-0" aria-hidden="true">
-      <video class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" autoplay muted loop playsinline>
+      <video class="absolute inset-0 w-full h-full object-cover opacity-20 grayscale" autoplay muted loop playsinline poster="/hero-poster.jpg">
         <source src={heroVideoUrl} type="video/webm" />
       </video>
       <div class="absolute inset-0 bg-brand-green/15 mix-blend-multiply"></div>
@@ -35,13 +46,13 @@ import CtaButton from '../CtaButton.astro';
         <!-- App name -->
         <p class="font-heading font-bold text-text-primary text-2xl sm:text-3xl lg:text-4xl mt-4 sm:mt-6">FiveX Strong</p>
         <!-- Tagline -->
-        <p class="text-brand-green text-xs lg:text-sm uppercase tracking-widest font-medium mt-1 sm:mt-2">FREE. PRIVATE. NO ACCOUNT.</p>
+        <p class="text-brand-green text-xs lg:text-sm uppercase tracking-widest font-medium mt-1 sm:mt-2">NO ACCOUNT. NO ADS. YOUR DATA STAYS YOURS.</p>
 
         <!-- Value proposition -->
         <p class="text-text-secondary text-base sm:text-xl lg:text-2xl mt-4 sm:mt-6 max-w-xl leading-relaxed mx-auto lg:mx-0 lg:ml-auto">
-          The strength tracker that doesn't track you. Pick a program, load the bar, lift — your data never leaves your phone.
+          The strength tracker with nothing to sign up for. Pick a programme, know your next weight, and log every set — your workout data stays on your phone.
         </p>
-        <p class="text-text-muted text-sm sm:text-base mt-2">For barbell, dumbbell, and calisthenics training.</p>
+        <p class="text-text-muted text-sm sm:text-base mt-2">Built for barbell, dumbbell, bodyweight, timed, and distance training.</p>
 
         <!-- Desktop CTA -->
         <div class="hidden lg:flex mt-10 justify-end">
@@ -60,19 +71,10 @@ import CtaButton from '../CtaButton.astro';
 
           <!-- Screenshot carousel -->
           <div class="relative overflow-hidden">
-            {[
-              'screenshot-dashboard',
-              'screenshot-program',
-              'screenshot-exercise-list',
-              'screenshot-workout',
-              'screenshot-track-progress',
-              'screenshot-progression',
-              'screenshot-history',
-              'screenshot-pr',
-            ].map((name, i) => (
+            {screenshots.map((shot, i) => (
               <img
-                src={`https://github.com/decoherance/fivex-marketing/releases/download/assets/${name}.png`}
-                alt={`FiveX Strong ${name.replace('screenshot-', '')} screen`}
+                src={shot.src}
+                alt={shot.alt}
                 class:list={[
                   'w-full block transition-opacity duration-700',
                   i === 0 ? 'opacity-100' : 'absolute inset-0 opacity-0',

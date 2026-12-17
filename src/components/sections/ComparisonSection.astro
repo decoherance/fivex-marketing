@@ -4,16 +4,18 @@ import X from "@lucide/astro/icons/x";
 import CtaButton from '../CtaButton.astro';
 
 const rows = [
-  { feature: "Free forever", fivex: true, others: false },
-  { feature: "No account required", fivex: true, others: false },
-  { feature: "Works fully offline", fivex: true, others: false },
-  { feature: "Data stays on your device", fivex: true, others: false },
-  { feature: "No data sold to third parties", fivex: true, others: false },
-  { feature: "Custom programs", fivex: true, others: "Paywalled" },
-  { feature: "Progress tracking & PRs", fivex: true, others: "Paywalled" },
-  { feature: "Social features & sharing", fivex: false, others: true },
-  { feature: "Large exercise library", fivex: "Growing", others: true },
-  { feature: "Unlimited custom exercises", fivex: true, others: "Paywalled" },
+  { feature: "285-exercise library", free: true, pro: true },
+  { feature: "8 standard pre-built programmes", free: true, pro: true },
+  { feature: "One-tap logging, plate calculator, rest timers", free: true, pro: true },
+  { feature: "Notes, RIR tracking, full history & PRs", free: true, pro: true },
+  { feature: "Reps, timed, and distance exercises", free: true, pro: true },
+  { feature: "Offline use + backup export/import", free: true, pro: true },
+  { feature: "Custom programmes", free: "Up to 2", pro: "Unlimited" },
+  { feature: "Custom exercises", free: "Up to 10", pro: "Unlimited" },
+  { feature: "Visual progress charts (incl. timed & distance)", free: false, pro: true },
+  { feature: "Muscle recovery readiness map", free: false, pro: true },
+  { feature: "Specialty programmes (PPL Drop Sets, Upper/Lower RPT)", free: false, pro: true },
+  { feature: "Theme modes & accent colours", free: false, pro: true },
 ];
 ---
 
@@ -21,10 +23,10 @@ const rows = [
 
   <div class="text-center">
     <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
-      How FiveX Strong Compares
+      Free vs FiveX Pro
     </h2>
     <p class="text-text-secondary text-lg sm:text-xl mt-3 max-w-2xl mx-auto">
-      Other trackers profit twice — once from your subscription, again from your data. We don't.
+      Start free. Upgrade only if you want the extra tools.
     </p>
   </div>
 
@@ -34,33 +36,33 @@ const rows = [
         <tr>
           <th class="text-left text-text-secondary text-sm sm:text-base font-medium px-4 py-3"></th>
           <th class="text-center px-4 py-3">
-            <span class="font-heading font-bold text-brand-green text-base sm:text-lg">FiveX Strong</span>
+            <span class="font-heading font-bold text-text-primary text-base sm:text-lg">Free</span>
           </th>
           <th class="text-center px-4 py-3">
-            <span class="font-heading font-bold text-text-muted text-base sm:text-lg">Other Trackers</span>
+            <span class="font-heading font-bold text-brand-green text-base sm:text-lg">FiveX Pro</span>
           </th>
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ feature, fivex, others }, i) => (
+        {rows.map(({ feature, free, pro }, i) => (
           <tr class:list={[i % 2 === 0 ? "bg-surface-card" : ""]}>
             <td class="px-4 py-3 text-text-primary text-sm sm:text-base font-medium rounded-l-lg">{feature}</td>
             <td class="px-4 py-3 text-center">
-              {fivex === true ? (
+              {free === true ? (
                 <Check size={20} class="text-brand-green mx-auto" />
-              ) : fivex === false ? (
-                <X size={20} class="text-red-400 mx-auto" />
+              ) : free === false ? (
+                <X size={20} class="text-text-muted mx-auto" />
               ) : (
-                <span class="text-text-muted text-sm">{fivex}</span>
+                <span class="text-text-secondary text-sm">{free}</span>
               )}
             </td>
             <td class="px-4 py-3 text-center rounded-r-lg">
-              {others === true ? (
+              {pro === true ? (
                 <Check size={20} class="text-brand-green mx-auto" />
-              ) : others === false ? (
-                <X size={20} class="text-red-400 mx-auto" />
+              ) : pro === false ? (
+                <X size={20} class="text-text-muted mx-auto" />
               ) : (
-                <span class="text-text-muted text-sm">{others}</span>
+                <span class="text-text-secondary text-sm">{pro}</span>
               )}
             </td>
           </tr>
@@ -68,6 +70,10 @@ const rows = [
       </tbody>
     </table>
   </div>
+
+  <p class="text-text-muted text-sm sm:text-base text-center mt-5 max-w-2xl mx-auto">
+    FiveX Pro is available as a one-time lifetime unlock or an annual/monthly subscription in Google Play. The annual plan includes a one-month free trial for eligible new customers. Prices and terms are shown in Google Play.
+  </p>
 
   <div class="mt-8 sm:mt-12 hidden lg:flex justify-center">
     <CtaButton event="cta-after-comparison" />
